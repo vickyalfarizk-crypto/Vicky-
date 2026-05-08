@@ -1,0 +1,140 @@
+<!<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TikTok Downloader</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #001f4d, #00bfff);
+  color: white;
+}
+
+.box {
+  width: 90%;
+  max-width: 420px;
+  background: rgba(0,0,0,0.75);
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #00bfff;
+}
+
+p {
+  font-size: 14px;
+  color: #ddd;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  outline: none;
+  background: #222;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #00bfff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0099cc;
+  transform: scale(1.03);
+}
+
+.result {
+  margin-top: 20px;
+  display: none;
+}
+
+.download-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: #1db954;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.download-btn:hover {
+  background: #22d364;
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: white;
+  font-weight: bold;
+}
+
+  </style>
+</head>
+<body>  <div class="box">
+    <h1>TikTok Downloader</h1>
+    <p>Download video TikTok tanpa watermark.</p><input type="text" id="tiktokUrl" placeholder="Tempel link TikTok di sini..." />
+
+<button onclick="downloadTikTok()">Download Video</button>
+
+<div class="result" id="result">
+  <a id="downloadBtn" class="download-btn" target="_blank">Simpan Video</a>
+</div>
+
+<div class="footer">POWRD BY VICKY</div>
+
+  </div>  <script>
+    async function downloadTikTok() {
+      const url = document.getElementById('tiktokUrl').value;
+      const result = document.getElementById('result');
+      const downloadBtn = document.getElementById('downloadBtn');
+
+      if (!url) {
+        alert('Masukkan link TikTok terlebih dahulu!');
+        return;
+      }
+
+      try {
+        const api = `https://www.tikwm.com/api/?url=${encodeURIComponent(url)}`;
+
+        const response = await fetch(api);
+        const data = await response.json();
+
+        if (data && data.data && data.data.play) {
+          downloadBtn.href = data.data.play;
+          downloadBtn.download = 'tiktok-video.mp4';
+          result.style.display = 'block';
+        } else {
+          alert('Video tidak ditemukan!');
+        }
+      } catch (error) {
+        alert('Terjadi error saat mengambil video.');
+      }
+    }
+  </script></body>
+</html>
